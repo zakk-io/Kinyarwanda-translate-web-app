@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kinyarwanda Translate</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100">
+
+    <div class="container mx-auto px-4 py-8">
+        <header class="text-center mb-8">
+            <h1 class="text-4xl font-bold">Kinyarwanda Translate</h1>
+        </header>
+
+        <div class="flex items-center justify-center space-x-4 mb-4">
+            <div class="flex-1">
+                <div class="language-selector flex space-x-2 mb-2">
+                    <button id="input-lang-kiny" class="lang-btn active bg-blue-500 text-white px-4 py-2 rounded-md">Kinyarwanda</button>
+                    <button id="input-lang-en" class="lang-btn px-4 py-2 rounded-md">English</button>
+                </div>
+                <div class="relative">
+                    <textarea id="input-text" class="w-full h-48 text-lg p-4 border rounded-md bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Andika hano..."></textarea>
+                    <div class="absolute bottom-4 right-4 flex space-x-2">
+                        <button id="tts-input" class="icon-btn text-gray-500 hover:text-blue-500">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                        <button id="copy-input" class="icon-btn text-gray-500 hover:text-blue-500">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <button id="swap-lang" class="p-2 rounded-full bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600">
+                <i class="fas fa-exchange-alt text-gray-500 dark:text-gray-400"></i>
+            </button>
+
+            <div class="flex-1">
+                <div class="language-selector flex space-x-2 mb-2">
+                    <button id="output-lang-en" class="lang-btn active bg-blue-500 text-white px-4 py-2 rounded-md">English</button>
+                    <button id="output-lang-kiny" class="lang-btn px-4 py-2 rounded-md">Kinyarwanda</button>
+                </div>
+                <div class="relative">
+                    <textarea id="output-text" class="w-full h-48 text-lg p-4 border rounded-md bg-white dark:bg-gray-800" placeholder="Translation..." readonly></textarea>
+                    <div id="loading-spinner" class="absolute inset-0 flex items-center justify-center bg-white dark:bg-gray-800 bg-opacity-50 hidden">
+                        <i class="fas fa-spinner fa-spin text-blue-500 text-3xl"></i>
+                    </div>
+                    <div class="absolute bottom-4 right-4 flex space-x-2">
+                        <button id="tts-output" class="icon-btn text-gray-500 hover:text-blue-500">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                        <button id="copy-output" class="icon-btn text-gray-500 hover:text-blue-500">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>
